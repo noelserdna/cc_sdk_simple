@@ -1,0 +1,388 @@
+/**
+ * CV Analyzer - Responsive Styles
+ * Modern, clean design for cybersecurity CV analysis dashboard
+ */
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #2196F3;
+  --secondary-color: #1976D2;
+  --success-color: #4CAF50;
+  --warning-color: #FFC107;
+  --error-color: #F44336;
+  --bg-color: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-primary: #333;
+  --text-secondary: #666;
+  --border-color: #ddd;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-color);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Utility Classes */
+.hidden {
+  display: none !important;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem 0;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+/* Sections */
+.section {
+  margin: 2rem 0;
+}
+
+/* Upload Area */
+.upload-area {
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 3rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--card-bg);
+}
+
+.upload-area:hover {
+  border-color: var(--primary-color);
+  background: #f0f8ff;
+}
+
+.upload-area.drag-over {
+  border-color: var(--success-color);
+  background: #f0fff4;
+  transform: scale(1.02);
+}
+
+.upload-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.upload-area p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+  background: var(--text-secondary);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: var(--text-primary);
+}
+
+/* Loading Spinner */
+#loading-section {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+#loading-section p {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+}
+
+.loading-detail {
+  color: var(--text-secondary);
+  font-size: 0.95rem !important;
+  margin-top: 0.5rem;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dashboard-header h2 {
+  color: var(--text-primary);
+  font-size: 1.8rem;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.card h3 {
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 0.5rem;
+}
+
+.card h4 {
+  color: var(--text-primary);
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+/* Summary Content */
+.summary-item {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.summary-item strong {
+  color: var(--text-primary);
+  display: inline-block;
+  min-width: 140px;
+}
+
+.summary-item ul {
+  margin-left: 140px;
+  margin-top: 0.5rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.badge-junior {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.badge-mid {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.badge-senior {
+  background: #e1f5fe;
+  color: #0277bd;
+}
+
+.badge-principal {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+/* Radar Chart */
+#radar-chart {
+  max-height: 300px;
+}
+
+/* Red Flags */
+.red-flag {
+  padding: 0.75rem;
+  border-left: 4px solid;
+  margin-bottom: 0.75rem;
+  border-radius: 4px;
+  background: #fafafa;
+}
+
+.red-flag-low {
+  border-color: var(--warning-color);
+  background: #fff8e1;
+}
+
+.red-flag-medium {
+  border-color: #ff9800;
+  background: #fff3e0;
+}
+
+.red-flag-high {
+  border-color: var(--error-color);
+  background: #ffebee;
+}
+
+.red-flag-header {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.red-flag-body {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.success {
+  color: var(--success-color);
+  font-weight: 500;
+}
+
+/* Recommendations */
+.recommendation-section {
+  margin-bottom: 1.5rem;
+}
+
+.recommendation-section ul {
+  margin-left: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.recommendation-section li {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/* Overall Assessment */
+#overall-content {
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* JSON Display */
+#json-content {
+  background: #f5f5f5;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  max-height: 400px;
+  margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .upload-area {
+    padding: 2rem 1rem;
+  }
+
+  .summary-item strong {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .summary-item ul {
+    margin-left: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .btn-primary, .btn-secondary {
+    width: 100%;
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Analyzer - Cybersecurity</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CV Analyzer - Cybersecurity</h1>
+      <p>Análisis objetivo de CVs de profesionales de ciberseguridad</p>
+    </header>
+
+    <!-- Sección de Upload -->
+    <section id="upload-section" class="section">
+      <div class="upload-area" id="upload-area">
+        <div class="upload-icon">📄</div>
+        <p>Arrastra un CV en PDF aquí o haz clic para seleccionar</p>
+        <input type="file" id="file-input" accept=".pdf" hidden>
+        <button id="select-btn" class="btn-primary">Seleccionar PDF</button>
+      </div>
+    </section>
+
+    <!-- Sección de Loading -->
+    <section id="loading-section" class="section hidden">
+      <div class="spinner"></div>
+      <p>Analizando CV...</p>
+      <p class="loading-detail">Esto puede tomar 5-10 segundos</p>
+    </section>
+
+    <!-- Sección de Dashboard -->
+    <section id="dashboard-section" class="section hidden">
+      <div class="dashboard-header">
+        <h2 id="candidate-name">Resultado del Análisis</h2>
+        <button id="new-analysis-btn" class="btn-secondary">Nuevo Análisis</button>
+      </div>
+
+      <!-- Grid de 2 Columnas (Lite Mode) -->
+      <div class="dashboard-grid">
+        <!-- 1. Información del Candidato -->
+        <div class="card">
+          <h3>Información del Candidato</h3>
+          <div id="summary-content"></div>
+        </div>
+
+        <!-- 2. Radar Chart de Dimensiones -->
+        <div class="card">
+          <h3>Evaluación por Dimensiones</h3>
+          <canvas id="radar-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- JSON Expandible (Ancho Completo) -->
+      <div class="card">
+        <h3>Resultado Completo (JSON)</h3>
+        <button id="toggle-json-btn" class="btn-secondary">Mostrar JSON</button>
+        <pre id="json-content" class="hidden"></pre>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
